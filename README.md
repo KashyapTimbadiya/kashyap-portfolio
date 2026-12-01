@@ -17,8 +17,8 @@ npm start          # serve the production build locally (run build first)
 
 | Link          | What is in it                                                        |
 | ------------- | -------------------------------------------------------------------- |
-| `/#/`         | Photo show, then particle symbol, photo section, work link, story    |
-| `/#/web`      | 3D ring of live sites, product case studies, throwable skill tags    |
+| `/`           | Photo show, then particle symbol, photo section, work link, story    |
+| `/web`        | 3D ring of live sites, product case studies, throwable skill tags    |
 
 Each link opens that tab directly, so you can send a recruiter only the work that matters to them.
 
@@ -62,7 +62,9 @@ git push -u origin main
 ## Deploying
 
 Import the repository into Vercel. Build command `npm run build`, output folder `dist`.
-The build uses relative paths, so it also works inside a folder (for example GitHub Pages).
+The site must sit at the root of its domain; a folder such as `github.io/repo/` will not work.
+`vercel.json` sends every address to `index.html`, so refreshing `/web` works. Another host needs the same
+rule. Old `#/web` links are moved to `/web`.
 
 ## Search and sharing (SEO)
 
@@ -72,7 +74,6 @@ and, once it knows the site address, the canonical link, preview image tags and 
 - On Vercel the production domain is picked up automatically (keep system environment variables exposed).
 - Anywhere else, or to prefer a particular domain, set it when building:
   `VITE_SITE_URL=https://your-domain.com npm run build`
-- Search engines ignore `#/` links, so the site is listed as one page.
+- Only the home address is in the sitemap and canonical link, so the site is listed as one page.
 - `public/og-image.jpg` (1200×630) is the picture shown when the link is shared.
-- `robots.txt` only counts at a domain root, not inside a folder.
 

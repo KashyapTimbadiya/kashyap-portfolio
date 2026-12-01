@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { profile, tabs, tabOrder } from '../data/profile';
 import { env, $, $$, closestFrom } from '../core/env';
 import { scrollToTarget } from '../core/scroll';
-import { hashFor } from '../core/routes';
+import { pathFor } from '../core/routes';
 import type { Scope } from '../core/scope';
 import type { ViewId } from '../types';
 import { play, playStep } from '../audio/sound';
@@ -29,7 +29,7 @@ export function renderFooter(view: ViewId): string {
         </div>
         <p class="contact__status" role="status"></p>
       </div>
-      <a class="next" href="${hashFor(next.id)}" style="--next:${next.color}" data-cursor="OPEN">
+      <a class="next" href="${pathFor(next.id)}" style="--next:${next.color}" data-cursor="OPEN">
         <span class="next__label">Next tab</span>
         <span class="next__word">${next.label}<i aria-hidden="true">→</i></span>
       </a>

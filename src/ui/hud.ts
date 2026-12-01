@@ -4,7 +4,8 @@ import { tabs, tabOrder } from '../data/profile';
 import { store, type AppState } from '../core/state';
 import { env, $, $$ } from '../core/env';
 import { scrollDepth, velocity } from '../core/scroll';
-import { hashFor } from '../core/routes';
+import { pathFor } from '../core/routes';
+import { navigate } from '../core/navigate';
 import { timecode, esc } from '../core/utils';
 import { setSound, play } from '../audio/sound';
 import { currentTheme, feedScroll, onBeat, setMusicChord } from '../audio/music';
@@ -18,10 +19,10 @@ const KEYS: Record<string, number> = { '1': 1, '0': 0 };
 export function renderTabs() {
   const views = tabOrder.map((id) => {
     const tab = tabs[id];
-    return `<a href="${hashFor(id)}" data-tab="${id}" style="--tab:${tab.color}">${esc(tab.label)}</a>`;
+    return `<a href="${pathFor(id)}" data-tab="${id}" style="--tab:${tab.color}">${esc(tab.label)}</a>`;
   });
   const sections = ([['experience', 'Experience'], ['contact', 'Contact']] as const).map(([id, label]) =>
-    `<a href="#/${id}" data-section="${id}" style="--tab:var(--accent)">${label}</a>`);
+    `<a href="/${id}" data-section="${id}" style="--tab:var(--accent)">${label}</a>`);
   $('.tabs').innerHTML = [...views, ...sections].join('');
 }
 
@@ -119,6 +120,6 @@ export function initHud(stage: Particles) {
     if (target instanceof HTMLElement && target.closest('input, textarea')) return;
     const index = KEYS[e.key];
     const view = index === undefined ? undefined : tabOrder[index];
-    if (view) window.location.hash = hashFor(view);
+    if (view) navigate(pathFor(view));
   });
 }

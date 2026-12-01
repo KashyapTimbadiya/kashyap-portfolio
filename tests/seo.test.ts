@@ -36,7 +36,7 @@ test('structured data describes the person without a phone number', () => {
   assert.equal(data['@type'], 'Person');
   assert.equal(data.name, profile.name);
   assert.equal(data.url, SITE);
-  assert.equal(data.image, `${SITE}${profile.photo}`);
+  assert.equal(data.image, `${SITE}me/kashyap.webp`);
   assert.deepEqual(data.sameAs, [profile.linkedin]);
   assert.ok(data.knowsAbout.includes('TypeScript'));
   assert.ok(!('telephone' in data));

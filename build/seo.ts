@@ -43,7 +43,7 @@ export function buildPersonJsonLd(site: string | null): string {
     address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
     sameAs: [profile.linkedin],
     knowsAbout: skills.flatMap((s) => s.items),
-    ...(site ? { url: site, image: `${site}${profile.photo}` } : {}),
+    ...(site ? { url: site, image: `${site}${profile.photo.slice(1)}` } : {}),
   };
   // A literal "<" could close the script tag early.
   return JSON.stringify(person).replace(/</g, '\\u003c');
@@ -53,7 +53,7 @@ export function buildRobots(site: string | null): string {
   return `User-agent: *\nAllow: /\n${site ? `\nSitemap: ${site}sitemap.xml\n` : ''}`;
 }
 
-/** Tabs use `#/` links, which search engines treat as this one page. */
+/** Only the home address is listed; other tabs point to it as their canonical page. */
 export function buildSitemap(site: string): string {
   const loc = site.replace(/&/g, '&amp;');
   return `<?xml version="1.0" encoding="UTF-8"?>

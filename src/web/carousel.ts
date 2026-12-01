@@ -24,7 +24,7 @@ export function renderCarousel(): string {
               <li class="site" style="--i:${i}">
                 <a href="${esc(s.url)}" target="_blank" rel="noreferrer" draggable="false">
                   <span class="site__bar" aria-hidden="true"><i></i><i></i><i></i><b>${esc(s.domain)}</b></span>
-                  <span class="site__shot"><img src="work/${esc(s.id)}.jpg" alt="${esc(s.name)} homepage" width="1440" height="900" draggable="false"></span>
+                  <span class="site__shot"><img src="/work/${esc(s.id)}.jpg" alt="${esc(s.name)} homepage" width="1440" height="900" draggable="false"></span>
                   <span class="site__meta"><strong>${esc(s.name)}</strong><span>${esc(s.tag)}</span></span>
                 </a>
               </li>`).join('')}

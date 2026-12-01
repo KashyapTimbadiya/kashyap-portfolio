@@ -47,7 +47,7 @@ export function initMenu() {
     if (e.target instanceof Element && e.target.closest('a')) set(false);
   });
   $('.hud__logo').addEventListener('click', () => set(false));
-  window.addEventListener('hashchange', () => set(false));
+  window.addEventListener('popstate', () => set(false));
   window.matchMedia(PHONE).addEventListener('change', (e) => { if (!e.matches) set(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !open) return;

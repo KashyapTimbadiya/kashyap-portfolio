@@ -45,7 +45,7 @@ export const experience: Experience[] = [
         'Website: sports mind training, in development',
       ],
       links: [
-        { label: 'See the work', href: '#/web' },
+        { label: 'See the work', href: '/web' },
       ],
     },
   },

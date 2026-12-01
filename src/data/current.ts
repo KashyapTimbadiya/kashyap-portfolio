@@ -24,8 +24,8 @@ export const currentProjects: CurrentProject[] = [
       'Each session is scored, saved and charted over time',
       'Coaches choose exercises, set difficulty and review results',
     ],
-    video: 'videos/shaktimind-app.mp4',
-    poster: 'work/shaktimind-app.jpg',
+    video: '/videos/shaktimind-app.mp4',
+    poster: '/work/shaktimind-app.jpg',
   },
   {
     id: 'website',
@@ -37,7 +37,7 @@ export const currentProjects: CurrentProject[] = [
       'Athlete stories and testimonials',
       'Blog, about, services and contact pages',
     ],
-    video: 'videos/shaktimind-website.mp4',
-    poster: 'work/shaktimind-website.jpg',
+    video: '/videos/shaktimind-website.mp4',
+    poster: '/work/shaktimind-website.jpg',
   },
 ];

@@ -15,7 +15,7 @@ const art: Record<Project['art'], () => string> = {
     <p class="bubble bubble--typing"><i></i><i></i><i></i></p>
   </div>`,
   nft: () => `<div class="art art--nft">${renderNftTiles()}</div>`,
-  gem: () => `<div class="art art--gem"><img src="work/axis.jpg" alt="Axis Jeweltech homepage" loading="lazy" width="1440" height="900"></div>`,
+  gem: () => `<div class="art art--gem"><img src="/work/axis.jpg" alt="Axis Jeweltech homepage" loading="lazy" width="1440" height="900"></div>`,
 };
 
 export function renderWork(): string {

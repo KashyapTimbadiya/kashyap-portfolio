@@ -9,9 +9,9 @@ export const profile: Profile = {
   timeZone: 'Asia/Kolkata',
   email: 'kashyaptimbadiya2@gmail.com',
   linkedin: 'https://linkedin.com/in/kashyap-timbadiya-ab098b217',
-  resume: 'resume/Kashyap_Timbadiya_Full_Stack_Resume.pdf',
-  photo: 'me/kashyap.webp',
-  cutout: 'me/kashyap-cutout.webp',
+  resume: '/resume/Kashyap_Timbadiya_Full_Stack_Resume.pdf',
+  photo: '/me/kashyap.webp',
+  cutout: '/me/kashyap-cutout.webp',
   status: 'Open to work',
 };
 
@@ -25,7 +25,7 @@ export const tabOrder: readonly ViewId[] = ['home', 'web'];
 /** The scroll film on the home page: the photo (first scene), then the particles forming the web symbol. */
 export const film: FilmStep[] = [
   { color: tabs.home.color, word: 'HELLO', title: 'Kashyap Timbadiya', line: 'Web developer. React and Next.js, with full-stack range. Scroll to watch me change shape.' },
-  { color: tabs.web.color, word: 'BUILD', title: 'I build for the web', line: 'React and Next.js products and client websites, with full-stack range.', cta: { label: 'Enter Web', href: '#/web' } },
+  { color: tabs.web.color, word: 'BUILD', title: 'I build for the web', line: 'React and Next.js products and client websites, with full-stack range.', cta: { label: 'Enter Web', href: '/web' } },
 ];
 
 export const manifesto =

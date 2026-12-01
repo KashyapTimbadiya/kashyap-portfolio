@@ -8,7 +8,8 @@ import type { View } from '../views/view';
 import { setMusicTheme } from '../audio/music';
 import { play } from '../audio/sound';
 import { createScope, type Scope } from './scope';
-import { viewFromHash, sectionFromHash, type SectionId } from './routes';
+import { viewFromPath, sectionFromPath, isRoutePath, pathFromLegacyHash, type SectionId } from './routes';
+import { navigate } from './navigate';
 import { jumpToTop, jumpToSection, scrollToTarget, lockScroll } from './scroll';
 import { store } from './state';
 import { env, $, closestFrom } from './env';
@@ -100,8 +101,10 @@ export function createRouter({ views, stage, afterMount }: RouterOptions) {
   }
 
   function go() {
-    const id = viewFromHash(window.location.hash);
-    pending = sectionFromHash(window.location.hash);
+    const legacy = pathFromLegacyHash(window.location.hash);
+    if (legacy) window.history.replaceState(null, '', legacy + window.location.search);
+    const id = viewFromPath(window.location.pathname);
+    pending = sectionFromPath(window.location.pathname);
     if (id === (heading ?? current)) {
       if (!heading) showPending();
       return;
@@ -123,24 +126,43 @@ export function createRouter({ views, stage, afterMount }: RouterOptions) {
     }
   }
 
-  /** Links that may point at the tab already open, where the address would not change. */
-  document.addEventListener('click', (e) => {
+  /** Section links, and Home while it is open: these may only need a scroll. True when handled here. */
+  function scrollWithinTab(e: MouseEvent): boolean {
     const link = closestFrom(e.target, '[data-section], [data-tab="home"]');
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!link) return false;
     const section = link.dataset.section;
     if (!section) {
       if (current === 'home') scrollToTarget('#main');
-      return;
+      return false;
     }
     // Every tab ends with its own contact block, so Contact stays on whichever tab is showing.
-    if (section !== 'contact' && (heading ?? current) !== 'home') return;
+    if (section !== 'contact' && (heading ?? current) !== 'home') return false;
     e.preventDefault();
     const target: SectionId = section === 'contact' ? 'contact' : 'experience';
     // Mid-transition, wait for the new tab instead of scrolling the one that is leaving.
     if (heading) pending = target;
     else jumpToSection(`#${target}`);
+    return true;
+  }
+
+  /** Links to the site's own pages change the address without a reload. */
+  function followRoute(e: MouseEvent) {
+    const link = closestFrom(e.target, 'a[href]');
+    if (!(link instanceof HTMLAnchorElement) || link.target || link.hasAttribute('download')) return;
+    const url = new URL(link.href);
+    if (url.origin !== window.location.origin || url.hash || !isRoutePath(url.pathname)) return;
+    e.preventDefault();
+    navigate(url.pathname);
+  }
+
+  document.addEventListener('click', (e) => {
+    // New-tab clicks, and clicks something else already handled, are left to the browser.
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!scrollWithinTab(e)) followRoute(e);
   });
 
-  window.addEventListener('hashchange', go);
+  // Each tab opens at the top, so the browser must not restore an old scroll position on Back.
+  window.history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', go);
   go();
 }

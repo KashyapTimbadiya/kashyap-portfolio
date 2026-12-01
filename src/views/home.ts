@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 import { profile, tabs, manifesto } from '../data/profile';
 import { experience, awards } from '../data/career';
 import { env, $, $$ } from '../core/env';
-import { hashFor } from '../core/routes';
+import { pathFor } from '../core/routes';
 import { esc } from '../core/utils';
 import { renderFooter, mountFooter } from '../sections/footer';
 import { playStep } from '../audio/sound';
@@ -45,7 +45,7 @@ function renderDoors(): string {
       <ul>
         ${doors.map((door, i) => `
           <li class="door" style="--door:${tabs[door.id].color}">
-            <a href="${hashFor(door.id)}" data-note="${i * 2 + 5}" data-cursor="ENTER">
+            <a href="${pathFor(door.id)}" data-note="${i * 2 + 5}" data-cursor="ENTER">
               <small>0${i + 1}</small>
               <span class="door__word">${tabs[door.id].label}</span>
               <span class="door__line">${esc(door.line)}</span>

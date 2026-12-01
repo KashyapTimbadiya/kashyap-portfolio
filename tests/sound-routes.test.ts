@@ -1,26 +1,42 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { viewFromHash, hashFor, sectionFromHash } from '../src/core/routes';
+import { viewFromPath, pathFor, sectionFromPath, isRoutePath, pathFromLegacyHash } from '../src/core/routes';
 import { CHORDS, THEMES, chordAt, midiToHz, scaleNote, softLimit, strengthFor } from '../src/audio/theory';
 import { frontIndex, ringRadius } from '../src/web/ring-math';
 
-test('hashes map to tabs and unknown ones fall back to home', () => {
-  assert.equal(viewFromHash('#/web'), 'web');
-  assert.equal(viewFromHash('#/web/'), 'web');
+test('paths map to tabs and unknown ones fall back to home', () => {
+  assert.equal(viewFromPath('/web'), 'web');
+  assert.equal(viewFromPath('/web/'), 'web');
   // Links to tabs this portfolio does not have still land somewhere.
-  assert.equal(viewFromHash('#/graphics'), 'home');
-  assert.equal(viewFromHash('#video'), 'home');
-  assert.equal(viewFromHash(''), 'home');
-  assert.equal(viewFromHash('#/nope'), 'home');
-  assert.equal(viewFromHash(hashFor('web')), 'web');
+  assert.equal(viewFromPath('/graphics'), 'home');
+  assert.equal(viewFromPath('/'), 'home');
+  assert.equal(viewFromPath(''), 'home');
+  assert.equal(viewFromPath(pathFor('web')), 'web');
+  assert.equal(pathFor('home'), '/');
 });
 
 test('section links open the home tab at that section', () => {
-  assert.equal(sectionFromHash('#/experience'), 'experience');
-  assert.equal(sectionFromHash('#/contact'), 'contact');
-  assert.equal(viewFromHash('#/experience'), 'home');
-  assert.equal(sectionFromHash('#/web'), null);
-  assert.equal(sectionFromHash('#/'), null);
+  assert.equal(sectionFromPath('/experience'), 'experience');
+  assert.equal(sectionFromPath('/contact/'), 'contact');
+  assert.equal(viewFromPath('/experience'), 'home');
+  assert.equal(sectionFromPath('/web'), null);
+  assert.equal(sectionFromPath('/'), null);
+});
+
+test('only the site’s own pages are handled without a reload', () => {
+  ['/', '/web', '/web/', '/experience', '/contact'].forEach((p) => assert.ok(isRoutePath(p), p));
+  ['/resume/cv.pdf', '/work/axis.jpg', '/web/more', '/nope'].forEach((p) => assert.ok(!isRoutePath(p), p));
+});
+
+test('shared links with # move to the clean address', () => {
+  assert.equal(pathFromLegacyHash('#/'), '/');
+  assert.equal(pathFromLegacyHash('#/web'), '/web');
+  assert.equal(pathFromLegacyHash('#/experience'), '/experience');
+  assert.equal(pathFromLegacyHash('#/nope'), '/');
+  assert.equal(pathFromLegacyHash('#//example.com'), '/');
+  // A jump to a spot on the page is not an old link.
+  assert.equal(pathFromLegacyHash('#main'), null);
+  assert.equal(pathFromLegacyHash(''), null);
 });
 
 test('every note the interface can play is in A minor pentatonic', () => {

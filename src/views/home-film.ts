@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { film, profile, tabs } from '../data/profile';
 import { env, $, $$, closestFrom } from '../core/env';
-import { hashFor } from '../core/routes';
+import { pathFor } from '../core/routes';
 import type { Scope } from '../core/scope';
 import type { Particles } from '../hero/particles';
 import { clamp, esc } from '../core/utils';
@@ -14,7 +14,7 @@ import { renderPortrait, mountPortrait } from './home-portrait';
 const letters = (word: string) => [...word].map((ch) => `<b>${ch}</b>`).join('');
 
 const badge = (icon: string, text: string, tint: string, slot: string) =>
-  `<a class="badge badge--${slot}" href="${hashFor('web')}" style="--tint:${tint}"><i aria-hidden="true">${icon}</i>${text}</a>`;
+  `<a class="badge badge--${slot}" href="${pathFor('web')}" style="--tint:${tint}"><i aria-hidden="true">${icon}</i>${text}</a>`;
 
 export function renderFilm(): string {
   const scenes = film.map((step, i) => {

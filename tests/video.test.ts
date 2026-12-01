@@ -21,7 +21,7 @@ function boxes(file: Buffer): string[] {
 // so over the internet the video sits on its poster. The index must come first, in one piece.
 test('screen recordings can start playing straight away over the internet', () => {
   currentProjects.forEach(({ video }) => {
-    const found = boxes(readFileSync(`public/${video}`));
+    const found = boxes(readFileSync(`public${video}`));
     assert.ok(!found.includes('moof'), `${video} is fragmented`);
     assert.ok(found.indexOf('moov') >= 0 && found.indexOf('moov') < found.indexOf('mdat'), `${video} needs its index first`);
   });

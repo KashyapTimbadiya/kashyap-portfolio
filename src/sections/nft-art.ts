@@ -2,7 +2,7 @@
 // marketplace the owner worked on; each piece belongs to its own creator.
 export const collectibles: readonly string[] = Array.from(
   { length: 9 },
-  (_, i) => `nft/collectible-${String(i + 1).padStart(2, '0')}.webp`,
+  (_, i) => `/nft/collectible-${String(i + 1).padStart(2, '0')}.webp`,
 );
 
 export const renderNftTiles = (): string =>
