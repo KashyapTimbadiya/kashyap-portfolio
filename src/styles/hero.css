@@ -1,0 +1,86 @@
+/* Home film. Scene 2: text on the left, particle symbol on the right, giant outlined word below. */
+.film { height: calc(var(--steps) * 105vh); }
+.film__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; isolation: isolate; }
+.film__words { position: absolute; inset: auto 0 2% 0; height: 24vw; will-change: transform; }
+.film__words span { position: absolute; inset: 0; display: grid; place-items: end center; font: 800 21vw/0.95 var(--display); white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 42%, transparent); opacity: 0; }
+.film__words span.is-active { opacity: 1; }
+.film__scenes { position: relative; z-index: 4; height: 100%; max-width: 1440px; margin-inline: auto; pointer-events: none; }
+.scene { position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; translate: 0 -50%; width: min(620px, calc(100% - 2 * var(--gutter))); opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+.scene.is-active { opacity: 1; visibility: visible; }
+.scene.is-active :is(a, h1, h2, p) { pointer-events: auto; }
+.scene__name { font: 800 clamp(2.2rem, 5vw, 5.2rem)/1 var(--display); text-transform: uppercase; letter-spacing: -0.03em; margin: 18px 0 22px; text-shadow: 0 4px 30px #09090b; }
+.scene__name > span { display: block; width: fit-content; }
+.scene__title { font: 800 clamp(2.3rem, 5.6vw, 5.6rem)/1.02 var(--display); text-transform: uppercase; letter-spacing: -0.02em; margin: 18px 0 22px; perspective: 700px; }
+.scene__line { max-width: 40ch; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.25rem); margin-bottom: 26px; text-shadow: 0 2px 12px var(--bg); }
+.film__dots { position: absolute; z-index: 4; right: 18px; top: 50%; translate: 0 -50%; display: grid; gap: 10px; }
+.film__dots li { width: 6px; height: 6px; border-radius: 6px; background: #ffffff40; transition: height 0.4s, background-color 0.4s; }
+.film__dots li.is-active { height: 34px; background: var(--accent); }
+.film__hint { position: absolute; z-index: 4; left: var(--gutter); bottom: 20px; font: 400 0.68rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: opacity 0.3s; }
+
+/* Scene 1: the photo show. Back to front: word and rings, silhouettes, photo, badges, text. */
+.show { position: absolute; inset: 0; z-index: 1;
+  --cover-h: min(92svh, 88vw); --cover-w: calc(var(--cover-h) * 2 / 3); --cover-x: 68%; --cover-top: auto; --cover-bottom: 0px;
+  transition: visibility 0s; }
+.show__layer { position: absolute; inset: 0; pointer-events: none; }
+.show__layer--back { z-index: 0; }
+.show__layer--person { z-index: 1; }
+.show__layer--front { z-index: 3; }
+.cover { position: absolute; width: var(--cover-w); height: var(--cover-h); left: var(--cover-x); top: var(--cover-top); bottom: var(--cover-bottom); translate: -50% 0; container-type: inline-size; }
+/* The word and rings leave with the photo. The strips are still flying while they fade. */
+.show__layer--back, .show__layer--front, .show__shade { transition: opacity 0.4s, visibility 0.4s; }
+.film__stage:not([data-craft='0']) :is(.show__layer--back, .show__layer--front, .show__shade) { opacity: 0; visibility: hidden; }
+.film__stage:not([data-craft='0']) .show__layer--person { visibility: hidden; transition: visibility 0s 0.5s; }
+.film__stage[data-craft='0'] .scene { top: auto; bottom: max(64px, 9svh); translate: none; width: min(560px, 42vw); }
+
+/* The photo itself: never tinted, blurred or covered. Only its lower edge fades out. */
+.person { position: absolute; inset: 0; perspective: 1100px; -webkit-mask-image: linear-gradient(#000 76%, transparent 99%); mask-image: linear-gradient(#000 76%, transparent 99%); }
+.person img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.strip-piece { visibility: hidden; backface-visibility: hidden; }
+.person.is-split .strip-piece { visibility: visible; }
+.person.is-split .person__main { visibility: hidden; }
+
+/* Solid colour copies of the silhouette, fanned out behind him. */
+.echoes { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 62%, transparent 92%); mask-image: linear-gradient(#000 62%, transparent 92%); }
+.echoes i { position: absolute; inset: 0; background: var(--echo); opacity: 0; will-change: transform;
+  -webkit-mask: url('/me/kashyap-cutout.webp') center / contain no-repeat; mask: url('/me/kashyap-cutout.webp') center / contain no-repeat; }
+
+.show__word { position: absolute; left: 0; right: 0; top: 11svh; display: flex; justify-content: center; perspective: 900px; font: 800 min(18.4vw, 40svh)/1 var(--display); letter-spacing: -0.02em; }
+.show__word b { display: inline-block; font-weight: 800; transform-origin: 50% 100%;
+  background: linear-gradient(180deg, var(--text) 10%, color-mix(in srgb, var(--accent) 75%, transparent) 55%, transparent 96%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.halo { position: absolute; left: 50%; top: 20%; width: 120cqw; height: 120cqw; translate: -50% -50%; border-radius: 50%;
+  background: conic-gradient(from var(--spin, 0deg), #b99bff, #58d5ff, #c8ff3d, #ff6a45, #b99bff); opacity: 0.42;
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 66%); mask-image: radial-gradient(circle, #000 18%, transparent 66%); animation: swirl 9s linear infinite; }
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes swirl { to { --spin: 360deg; } }
+/* Shock waves rolling out from behind his head. */
+.rings i { position: absolute; left: 50%; top: 21%; width: 62cqw; height: 62cqw; translate: -50% -50%; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--text) 55%, transparent); opacity: 0; animation: wave 4.2s ease-out infinite; }
+.rings i:nth-child(2) { animation-delay: 1.4s; }
+.rings i:nth-child(3) { animation-delay: 2.8s; }
+@keyframes wave { from { scale: 0.7; opacity: 0.7; } to { scale: 2.5; opacity: 0; } }
+
+.show__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(0deg, #09090be6 0%, #09090b99 16%, transparent 40%), linear-gradient(90deg, #09090bb3, transparent 44%); }
+
+.badges { font-size: clamp(9px, 2.55cqw, 14px); }
+.badge { position: absolute; display: flex; align-items: center; gap: 0.7em; padding: 0.7em 1.2em 0.7em 0.7em; border-radius: 100px; background: #101015f0; border: 1px solid var(--tint); font-weight: 700; font-size: 1.15em; text-decoration: none; white-space: nowrap; pointer-events: auto; box-shadow: 0 14px 34px #000a; translate: 0 0; animation: float 5s ease-in-out infinite; transition: background-color 0.25s, color 0.25s; }
+.badge i { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--tint); color: var(--bg); font: 800 0.82em var(--mono); }
+.badge:hover, .badge:focus-visible { background: var(--tint); color: var(--bg); }
+.badge--a { left: -8%; top: 47%; }
+.badge--b { right: -10%; top: 39%; animation-delay: -1.7s; }
+.badge--c { right: -6%; top: 64%; animation-delay: -3.2s; }
+@keyframes float { 50% { translate: 0 -12px; } }
+
+/* Phones and portrait tablets. */
+@media (max-width: 900px), (max-aspect-ratio: 21/20) {
+  .scene, .film__stage[data-craft='0'] .scene { top: auto; bottom: 88px; translate: none; width: calc(100% - 2 * var(--gutter)); }
+  .film__words { inset: 11% 0 auto; }
+  .film__hint, .film__dots { display: none; }
+  .scene__line { margin-bottom: 14px; }
+  .show { --cover-h: min(70svh, 126vw); --cover-x: 50%; --cover-top: 66px; --cover-bottom: auto; }
+  .show__word { top: 15svh; }
+  .show__shade { background: linear-gradient(0deg, #09090b 0%, #09090bf0 30%, #09090b00 54%); }
+  .film__stage[data-craft='0'] .scene__name { font-size: clamp(1.9rem, 9.2vw, 3.4rem); margin: 10px 0; }
+  .badge--a { left: -4%; top: 40%; }
+  .badge--b { right: -5%; top: 34%; }
+  .badge--c { right: -3%; top: 52%; }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kashyap Timbadiya — Web Developer</title>
+    <meta name="description" content="Kashyap Timbadiya is a web developer in Ahmedabad. See React and Next.js products and live client websites." />
+    <meta name="author" content="Kashyap Timbadiya" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kashyap Timbadiya — Web Developer" />
+    <meta name="twitter:description" content="Web developer in Ahmedabad. React and Next.js, with full-stack range." />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/me/kashyap-cutout.webp" />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:title" content="Kashyap Timbadiya — Web Developer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="Web developer in Ahmedabad. React and Next.js, with full-stack range." />
+    <meta property="og:site_name" content="Kashyap Timbadiya" />
+    <meta property="og:locale" content="en_IN" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%2309090b'/><path fill='%23f4f1ea' d='M9 16h9v13l11-13h11L26 32l14 16H29L18 35v13H9z'/><path fill='%23c8ff3d' d='M34 16h23v9h-7v23h-9V25h-7z'/></svg>" />
+    <!-- Without scripts the loading screen never leaves, so hide it and the controls that cannot work. -->
+    <noscript><style>.intro, #chrome, .cursor { display: none !important; } noscript > div { position: relative; z-index: 1; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <noscript>
+      <div style="padding:24px;max-width:640px">
+        <h1>Kashyap Timbadiya</h1>
+        <p>Web developer based in Ahmedabad, India.</p>
+        <p>I build React and Next.js products and client websites.</p>
+        <p>This portfolio needs JavaScript for the full show.</p>
+        <ul>
+          <li><a href="mailto:kashyaptimbadiya2@gmail.com">kashyaptimbadiya2@gmail.com</a></li>
+          <li><a href="https://linkedin.com/in/kashyap-timbadiya-ab098b217">LinkedIn</a></li>
+          <li><a href="resume/Kashyap_Timbadiya_Full_Stack_Resume.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </div>
+    </noscript>
+
+    <div class="intro" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <p class="intro__count" aria-hidden="true">000</p>
+      <div class="intro__choose" hidden>
+        <h2 id="intro-title">How do you want<br />to watch this?</h2>
+        <div class="intro__options">
+          <button type="button" data-enter="sound"><small>01</small><strong>With sound</strong><span>Soft notes follow your scrolling, and stop when you do.</span></button>
+          <button type="button" data-enter="quiet"><small>02</small><strong>Quietly</strong><span>Same show, muted. You can turn sound on later.</span></button>
+        </div>
+      </div>
+    </div>
+
+    <canvas class="stage" aria-hidden="true"></canvas>
+
+    <div id="chrome">
+      <header class="hud">
+        <a class="hud__logo" href="#/" aria-label="Home">KT<i>®</i></a>
+        <nav class="tabs" aria-label="Main"></nav>
+        <p class="hud__meta" aria-hidden="true"><b data-chapter-title></b><span class="hud__tc">00:00:00:00</span></p>
+        <button type="button" class="hud__btn hud__sound" data-sound aria-pressed="false">
+          <canvas class="eq" width="29" height="14" aria-hidden="true"></canvas><span>Sound off</span><em data-track aria-hidden="true"></em>
+        </button>
+      </header>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+
+    <main id="main" tabindex="-1"></main>
+
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap id="liquid-map" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span></span></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

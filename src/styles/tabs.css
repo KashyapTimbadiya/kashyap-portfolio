@@ -1,0 +1,69 @@
+/* Tab openings */
+.tabhero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px 0 90px; overflow: clip; }
+.tabhero .wrap { position: relative; z-index: 1; }
+.tabhero__word { font: 800 clamp(3.2rem, 14.5vw, 15rem)/0.98 var(--display); letter-spacing: -0.03em; margin-block: 14px 20px; width: fit-content; white-space: nowrap; }
+.tabhero__word .key { display: inline-block; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.tabhero__word .key__face { display: inline-block; transform-origin: 50% 100%; }
+.tabhero__line { max-width: 42ch; font-size: clamp(1.05rem, 1.7vw, 1.35rem); color: var(--muted); text-shadow: 0 2px 12px var(--bg); }
+.tabhero__band { position: absolute; bottom: 20px; left: 0; font: 800 clamp(2.4rem, 6vw, 6rem)/1.1 var(--display); white-space: nowrap; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+@media (max-width: 900px) { .tabhero { justify-content: flex-end; padding-bottom: 150px; } .tabhero__band { bottom: 80px; } }
+
+/* Work in progress */
+.desk { background: var(--bg); }
+.desk__intro { max-width: 56ch; margin-top: 18px; color: var(--muted); font-size: 1.1rem; }
+.build { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 64px); align-items: center; margin-top: clamp(40px, 7vw, 90px); }
+/* The reversed row mirrors the columns too, so both screens get the wide one. */
+@media (min-width: 900px) {
+  .build--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .build--flip .build__screen { order: 2; }
+}
+.build__screen { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px #000a, 0 0 60px color-mix(in srgb, var(--accent) 14%, transparent); }
+.build__bar { display: flex; gap: 6px; padding: 11px 14px; }
+.build__bar i { width: 9px; height: 9px; border-radius: 50%; background: #ffffff30; }
+.build__screen :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #060b18; }
+.build__kind { font: 400 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+.build__info h3 { font: 800 clamp(1.4rem, 2.8vw, 2.5rem)/1.12 var(--display); text-transform: uppercase; margin: 10px 0 14px; }
+.build__info > p:not(.build__kind) { color: var(--muted); }
+.build__info ul { margin: 16px 0 22px; }
+.build__info li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+.build__info li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+@media (max-width: 899px) {
+  .build { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 3D ring of live websites */
+.ring { height: 470vh; background: var(--bg); position: relative; }
+.ring__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.5vh, 30px); padding-top: 56px; overflow: clip; }
+.ring__head { text-align: center; }
+.ring__head .title { font-size: clamp(1.6rem, min(4.6vw, 7vh), 4.2rem); }
+.ring__viewport { --card: min(52vw, 600px, 70vh); position: relative; height: calc(var(--card) * 0.625 + 112px); perspective: 1700px; touch-action: pan-y; user-select: none; overflow: clip; }
+.ring__spin { position: absolute; left: 50%; top: 10px; width: var(--card); margin-left: calc(var(--card) / -2); height: calc(var(--card) * 0.625 + 86px); transform-style: preserve-3d; }
+.site { position: absolute; inset: 0; backface-visibility: hidden; opacity: var(--near, 1); }
+.site a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; -webkit-box-reflect: below 6px linear-gradient(transparent 72%, #0000002e); transition: border-color 0.3s, box-shadow 0.4s; }
+.site.is-front a { border-color: var(--accent); box-shadow: 0 0 calc(40px + var(--beat, 0) * 50px) color-mix(in srgb, var(--accent) 35%, transparent); }
+.site__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; }
+.site__bar i { width: 9px; height: 9px; border-radius: 50%; background: #ffffff30; }
+.site__bar b { margin-left: 10px; font: 400 0.68rem var(--mono); color: var(--muted); }
+.site__shot { display: block; overflow: hidden; aspect-ratio: 16 / 10; }
+.site__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.site.is-liquid .site__shot img { filter: url(#liquid); }
+.site__meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 16px; }
+.site__meta strong { font: 700 clamp(0.8rem, 1.5vw, 1.15rem) var(--display); text-transform: uppercase; }
+.site__meta span { color: var(--muted); font-size: 0.8rem; text-align: right; }
+.ring__nav { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.ring__nav p { min-width: 190px; font: 400 0.75rem/1.7 var(--mono); }
+.ring__nav b { display: block; font: 700 1rem var(--display); text-transform: uppercase; color: var(--accent); }
+@media (max-width: 767px) { .ring__viewport { --card: 74vw; perspective: 1100px; } .ring__nav { padding-bottom: 54px; } .ring__head .title { font-size: 1.3rem; } }
+
+/* Skill physics */
+.toys { padding-block: clamp(70px, 10vw, 140px); background: var(--bg); position: relative; }
+.toys__help { color: var(--muted); margin: 12px 0 24px; }
+.pit { position: relative; border: 1px dashed var(--line); border-radius: 24px; overflow: hidden; background: radial-gradient(#ffffff1c 1px, transparent 1px) 0 0 / 24px 24px; margin-bottom: 16px; }
+.pit ul { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px; }
+.pit li { --hue: calc(var(--g) * 78 + 72); font: 800 clamp(0.72rem, 1.1vw, 0.95rem) var(--mono); padding: 12px 18px; border-radius: 100px; background: hsl(var(--hue) 90% 66%); color: var(--bg); white-space: nowrap; user-select: none; }
+.pit.is-live { height: 600px; touch-action: none; }
+.pit.is-live ul { display: block; padding: 0; height: 100%; }
+.pit.is-live li { position: absolute; top: 0; left: 0; will-change: transform; cursor: grab; }
+@media (max-width: 767px) { .pit.is-live { height: 600px; touch-action: pan-y; } .pit.is-live li { touch-action: none; padding: 8px 11px; font-size: 0.68rem; } }
+
+

@@ -1,0 +1,82 @@
+/* Intro */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; padding: 24px var(--gutter); overflow: auto; clip-path: inset(0); }
+.intro__count { font: 800 clamp(5rem, 24vw, 17rem)/1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.intro.is-ready .intro__count { position: absolute; right: var(--gutter); bottom: 16px; font-size: clamp(2.5rem, 7vw, 5rem); opacity: 0.3; pointer-events: none; }
+.intro__choose { width: min(900px, 100%); }
+.intro h2 { font: 800 clamp(1.6rem, 4.6vw, 3.1rem)/1.05 var(--display); text-transform: uppercase; margin-bottom: 36px; }
+.intro__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+.intro__options button { text-align: left; border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 6px; transition: background-color 0.3s, color 0.3s; }
+.intro__options button:hover, .intro__options button:focus-visible { background: var(--accent); color: var(--bg); }
+.intro__options small { font: 400 0.75rem var(--mono); }
+.intro__options strong { font: 700 1.7rem var(--display); }
+
+/* The 3D canvas sits behind every tab. */
+.stage { position: fixed; inset: 0; width: 100%; height: 100vh; z-index: 0; pointer-events: none; }
+.no-webgl .stage { display: none; }
+#main { position: relative; z-index: 1; outline: none; }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: calc(0.75 + var(--beat, 0) * 0.25); background: radial-gradient(60% 55% at 72% 35%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), radial-gradient(45% 40% at 8% 100%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+
+/* HUD */
+.hud { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; gap: 14px; padding: max(12px, env(safe-area-inset-top)) var(--gutter) 12px; background: linear-gradient(#09090bf2 20%, #09090b00); }
+.hud__logo { font: 800 1.35rem var(--display); text-decoration: none; min-height: 40px; display: flex; align-items: center; }
+.hud__logo i { font-size: 0.55rem; font-style: normal; align-self: flex-start; margin-top: 8px; color: var(--accent); }
+.tabs { display: flex; gap: 3px; padding: 4px; margin-inline: auto; border-radius: 100px; border: 1px solid var(--line); background: #131317e6; backdrop-filter: blur(14px); }
+.tabs a { font: 400 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; min-height: 36px; display: flex; align-items: center; padding: 0 15px; border-radius: 100px; transition: background-color 0.3s, color 0.3s; }
+.tabs a:hover { color: var(--tab); }
+.tabs a[aria-current='page'] { background: var(--tab); color: var(--bg); font-weight: 800; }
+.hud__meta { font: 400 0.66rem/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; text-align: right; color: var(--muted); min-width: 130px; }
+.hud__meta b { display: block; color: var(--text); font-weight: 400; white-space: nowrap; }
+.hud__tc { font-variant-numeric: tabular-nums; }
+.hud__btn { display: flex; align-items: center; gap: 8px; font: 400 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--line); border-radius: 100px; min-height: 40px; padding: 0 13px; background: #09090bcc; white-space: nowrap; }
+.hud__btn:hover, .hud__btn[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+.hud__sound { position: relative; }
+.eq { color: var(--accent); width: 29px; height: 14px; }
+.hud__sound em { display: none; position: absolute; top: calc(100% + 6px); right: 8px; font-style: normal; color: var(--muted); font-size: 0.6rem; }
+.hud__sound[aria-pressed='true'] em:not(:empty) { display: block; }
+.hud__sound em:not(:empty)::before { content: '♪ '; color: var(--accent); }
+.progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 70; }
+.progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+/* Only one item is filled: while a section is being read, it takes over from its tab. */
+.tabs a[aria-current='location'] { background: var(--accent); color: var(--bg); font-weight: 800; }
+.tabs:has(a[data-section][aria-current]) a[data-tab][aria-current] { background: #ffffff14; color: var(--text); font-weight: 400; }
+
+@media (max-width: 1359px) { .hud__meta { display: none; } }
+/* Narrow laptops and tablets: sound shows only its icon. */
+@media (max-width: 1099px) {
+  .hud { gap: 8px; padding-inline: 20px; }
+  .hud__sound span { display: none; }
+  .hud__sound em { display: none !important; }
+  .tabs a { padding: 0 9px; font-size: 0.66rem; letter-spacing: 0.04em; }
+}
+@media (max-width: 767px) {
+  .hud { flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .hud { padding-inline: 14px; gap: 6px; }
+  .hud__logo { margin-right: auto; }
+  .hud__btn { min-height: 36px; padding: 0 10px; }
+  .hud__sound span { display: none; }
+  .hud__sound em { display: none !important; }
+  /* On phones the whole navbar moves to the bottom, within thumb reach. */
+  .tabs { position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); justify-content: space-between; }
+  .tabs a { flex: 1 1 auto; justify-content: center; padding: 0 3px; min-height: 44px; font-size: 0.56rem; letter-spacing: 0; }
+}
+/* backdrop-filter on the header would trap the fixed tab bar, so it stays on .tabs only. */
+
+/* Tab transition: five columns sweep up, the tab name lands, then they leave. */
+.wipe { position: fixed; inset: 0; z-index: 80; display: none; pointer-events: none; --wipe: var(--accent); }
+.wipe i { position: absolute; top: 0; width: 20.4%; height: 100%; background: var(--wipe); }
+.wipe i:nth-child(2) { left: 20%; }
+.wipe i:nth-child(3) { left: 40%; }
+.wipe i:nth-child(4) { left: 60%; }
+.wipe i:nth-child(5) { left: 80%; }
+.wipe b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--bg); font: 800 clamp(2.6rem, 12vw, 11rem) var(--display); }
+
+.cursor { position: fixed; top: 0; left: 0; z-index: 150; pointer-events: none; opacity: 0; display: none; mix-blend-mode: difference; }
+.has-cursor .cursor { display: block; }
+.cursor.is-on { opacity: 1; }
+.cursor::before { content: ''; position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff; transition: transform 0.25s; }
+.cursor.is-active::before { transform: scale(2.8); }
+.cursor.has-label { mix-blend-mode: normal; }
+.cursor.has-label::before { transform: scale(0); }
+.cursor span { position: absolute; translate: -50% -50%; white-space: nowrap; font: 800 0.68rem var(--mono); letter-spacing: 0.1em; background: var(--accent); color: var(--bg); padding: 10px 15px; border-radius: 100px; display: none; }
+.cursor.has-label span { display: block; }
